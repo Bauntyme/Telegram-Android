@@ -107,6 +107,17 @@ public final class AccountInstanceMap<T> implements Iterable<T> {
         }
     }
 
+    /** Stores an instance at {@code num}, expanding capacity if required. */
+    public void put(int num, T value) {
+        if (num < 0) {
+            num = 0;
+        }
+        Object lock = getLock(num);
+        synchronized (lock) {
+            storeItem(num, value);
+        }
+    }
+
     /** Removes the instance at {@code num} only if it still references {@code expected}. */
     public boolean removeIfMatch(int num, T expected) {
         if (num < 0) {

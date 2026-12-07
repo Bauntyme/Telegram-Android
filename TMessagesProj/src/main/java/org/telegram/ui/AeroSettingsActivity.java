@@ -271,7 +271,7 @@ public class AeroSettingsActivity extends UniversalFragment {
             top.addView(brand, LayoutHelper.createLinear(0, LayoutHelper.WRAP_CONTENT, 1f));
 
             TextView ver = new TextView(context);
-            ver.setText("v1.5.0");
+            ver.setText("v1.5.1");
             ver.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 11.5f);
             ver.setTypeface(AndroidUtilities.bold());
             ver.setTextColor(Color.WHITE);
@@ -462,8 +462,8 @@ public class AeroSettingsActivity extends UniversalFragment {
         if (showCategory(CAT_APPEARANCE)) {
             addNavIfMatches(items, ID_ABOUT, 0xFF0284C7, R.drawable.msg_info,
                 "AeroGram haqida", "AeroGram ҳақида",
-                "Ilova versiyasi (v1.5.0), statistika va rasmiy havolalar", "Илова версияси (v1.5.0), статистика ва расмий ҳаволалар",
-                "v1.5.0", AeroRowCell.BADGE_NONE);
+                "Ilova versiyasi (v1.5.1), statistika va rasmiy havolalar", "Илова версияси (v1.5.1), статистика ва расмий ҳаволалар",
+                "v1.5.1", AeroRowCell.BADGE_NONE);
             addNavIfMatches(items, ID_GUIDE, 0xFF0EA5E9, R.drawable.msg_help,
                 "AeroGram Qo‘llanmasi", "AeroGram Қўлланмаси",
                 "Barcha funksiyalarni yoqish, ishlatish va o‘chirish yo‘riqnomasi", "Барча функцияларни ёқиш, ишлатиш ва ўчириш йўриқномаси",
@@ -792,8 +792,8 @@ public class AeroSettingsActivity extends UniversalFragment {
         }
 
         items.add(UItem.asShadow(AeroConfig.tr(
-            "AeroGram v1.5.0 • Istalgan sozlamani bosib turib havolasini nusxalashingiz yoki yuqori kartani bosib turib Maxfiy Seyfni ochishingiz mumkin.",
-            "AeroGram v1.5.0 • Исталган созламани босиб туриб ҳаволасини нусхалашингиз ёки юқори картани босиб туриб Махфий Сейфни очишингиз мумкин."
+            "AeroGram v1.5.1 • Istalgan sozlamani bosib turib havolasini nusxalashingiz yoki yuqori kartani bosib turib Maxfiy Seyfni ochishingiz mumkin.",
+            "AeroGram v1.5.1 • Исталган созламани босиб туриб ҳаволасини нусхалашингиз ёки юқори картани босиб туриб Махфий Сейфни очишингиз мумкин."
         )));
     }
 

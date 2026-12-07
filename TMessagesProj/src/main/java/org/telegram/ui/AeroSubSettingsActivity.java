@@ -29,6 +29,7 @@ import org.telegram.messenger.AeroConfig;
 import org.telegram.messenger.AeroDeletedStore;
 import org.telegram.messenger.AeroEditHistoryStore;
 import org.telegram.messenger.AeroTextUtils;
+import org.telegram.messenger.AeroUpdateManager;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.DialogObject;
 import org.telegram.messenger.MessagesController;
@@ -44,6 +45,7 @@ import org.telegram.ui.ActionBar.ActionBarMenu;
 import org.telegram.ui.ActionBar.ActionBarMenuItem;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.Theme;
+import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.Components.UItem;
@@ -933,7 +935,7 @@ public class AeroSubSettingsActivity extends UniversalFragment {
         badgeBg.setCornerRadius(dp(6));
         badgeBg.setColor(0xFF0284C7);
         TextView badge = new TextView(context);
-        badge.setText("AEROGRAM v1.5.0 • BUILD 1009");
+        badge.setText("AEROGRAM v1.5.1 • BUILD 1010");
         badge.setTypeface(AndroidUtilities.bold());
         badge.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 11);
         badge.setTextColor(Color.WHITE);
@@ -1019,11 +1021,15 @@ public class AeroSubSettingsActivity extends UniversalFragment {
         items.add(AeroRowCell.Factory.ofNav(203, 0xFF6366F1, R.drawable.msg_share,
             "GitHub Relizlar",
             "https://github.com/Bauntyme/AeroGram/releases",
-            "v1.5.0", AeroRowCell.BADGE_NONE));
+            "v1.5.1", AeroRowCell.BADGE_NONE));
+        items.add(AeroRowCell.Factory.ofNav(204, 0xFF4D19B1, R.drawable.msg_reset,
+            AeroConfig.tr("Yangilanishni tekshirish", "Янгиланишни текшириш"),
+            AeroConfig.tr("GitHub orqali yangi versiya bor-yo‘qligini tekshirish", "GitHub орқали янги версия бор-йўқлигини текшириш"),
+            "v" + AeroUpdateManager.getInstalledVersionName(), AeroRowCell.BADGE_NONE));
 
         items.add(UItem.asShadow(AeroConfig.tr(
-            "AeroGram v1.5.0 (Build 1009) • Telegram Android ochiq manbali loyihasi asosida tuzilgan.",
-            "AeroGram v1.5.0 (Build 1009) • Telegram Android очиқ манбали лойиҳаси асосида тузилган."
+            "AeroGram v1.5.1 (Build 1010) • Telegram Android ochiq manbali loyihasi asosida tuzilgan.",
+            "AeroGram v1.5.1 (Build 1010) • Telegram Android очиқ манбали лойиҳаси асосида тузилган."
         )));
     }
 
@@ -1188,6 +1194,43 @@ public class AeroSubSettingsActivity extends UniversalFragment {
                 Browser.openUrl(getParentActivity(), "https://aerogram.website/");
             } else if (item.id == 203 && getParentActivity() != null) {
                 Browser.openUrl(getParentActivity(), "https://github.com/Bauntyme/AeroGram/releases");
+            } else if (item.id == 204 && getParentActivity() != null) {
+                BulletinFactory.of(this).createImageBulletin(R.drawable.msg_info, AeroConfig.tr(
+                    "Yangilanish tekshirilmoqda...",
+                    "Янгиланиш текширилмоқда..."
+                )).show();
+                AeroUpdateManager.checkForUpdate(true, info -> {
+                    if (getParentActivity() == null) return;
+                    if (info != null && info.hasUpdate) {
+                        String verStr = TextUtils.isEmpty(info.versionLabel) ? info.tagName : ("v" + info.versionLabel);
+                        String sizeStr = info.sizeBytes > 0 ? (" (" + AndroidUtilities.formatFileSize(info.sizeBytes) + ")") : "";
+                        String msgText = AeroConfig.tr(
+                            "Yangi " + verStr + sizeStr + " versiyasi mavjud.\n\n" + (TextUtils.isEmpty(info.notes) ? "Yangi funksiyalar va xavfsizlik yangilanishlari kiritilgan." : info.notes),
+                            "Янги " + verStr + sizeStr + " версияси мавжуд.\n\n" + (TextUtils.isEmpty(info.notes) ? "Янги функциялар ва хавфсизлик янгиланишлари киритилган." : info.notes)
+                        );
+                        new AlertDialog.Builder(getParentActivity())
+                            .setTitle(AeroConfig.tr("AeroGram " + verStr + " chiqdi", "AeroGram " + verStr + " чиқди"))
+                            .setMessage(msgText)
+                            .setPositiveButton(AeroConfig.tr("Yuklab olish", "Юклаб олиш"), (d, w) -> {
+                                String targetUrl = !TextUtils.isEmpty(info.downloadUrl) ? info.downloadUrl : info.releaseUrl;
+                                if (!TextUtils.isEmpty(targetUrl) && getParentActivity() != null) {
+                                    Browser.openUrl(getParentActivity(), targetUrl);
+                                }
+                            })
+                            .setNegativeButton(AeroConfig.tr("Yopish", "Ёпиш"), null)
+                            .show();
+                    } else if (info == null) {
+                        BulletinFactory.of(this).createImageBulletin(R.drawable.msg_info, AeroConfig.tr(
+                            "Server bilan ulanishda xatolik. Internetni tekshiring.",
+                            "Сервер билан уланишда хатолик. Интернетни текширинг."
+                        )).show();
+                    } else {
+                        BulletinFactory.of(this).createImageBulletin(R.drawable.msg_info, AeroConfig.tr(
+                            "Eng so‘nggi talqin o‘rnatilgan (v" + AeroUpdateManager.getInstalledVersionName() + ")",
+                            "Энг сўнгги талқин ўрнатилган (v" + AeroUpdateManager.getInstalledVersionName() + ")"
+                        )).show();
+                    }
+                });
             }
             return;
         } else if (mode == MODE_BOTS) {
