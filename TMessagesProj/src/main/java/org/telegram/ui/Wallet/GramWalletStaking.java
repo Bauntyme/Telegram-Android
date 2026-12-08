@@ -134,7 +134,7 @@ public class GramWalletStaking {
     }
 
     public static void cleanup(int account) {
-        final GramWalletStaking instance = instances[account];
+        final GramWalletStaking instance = instances.getIfExists(account);
         if (instance != null) instance.reset();
     }
 

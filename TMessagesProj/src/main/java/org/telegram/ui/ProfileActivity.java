@@ -15457,9 +15457,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                             if (!isSearchResultAvailable(currentAccount, result.guid)) {
                                 continue;
                             }
-                            if (result.guid == 502 && !UserConfig.canAddAccountSlot()) {
-                                continue;
-                            }
                             results.add(result);
                             names.add(stringBuilder);
                         }

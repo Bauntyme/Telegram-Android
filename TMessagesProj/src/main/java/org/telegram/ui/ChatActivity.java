@@ -1302,10 +1302,10 @@ public class ChatActivity extends BaseFragment implements
     public final static int OPTION_VIEW_STATISTICS = 115;
     public final static int OPTION_WELCOME_REVERT = 116;
     public final static int OPTION_SEND_MONEY = 117;
-    public final static int OPTION_EDIT_HISTORY = 119;
-    public final static int OPTION_SAVE_TO_SAVED_ONCE = 120;
     public final static int OPTION_STOP_LIVE_LOCATION = 118;
     public final static int OPTION_GIFT_ONCHAIN_OFFER_DECLINE = 119;
+    public final static int OPTION_EDIT_HISTORY = 9001;
+    public final static int OPTION_SAVE_TO_SAVED_ONCE = 9002;
 
     private final static int[] allowedNotificationsDuringChatListAnimations = new int[]{
             NotificationCenter.messagesRead,
